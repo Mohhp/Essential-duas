@@ -14,7 +14,6 @@
 |---|---|
 | **63 Authenticated Duas** | Full Arabic text, English transliteration & translation, Hadith source with grade (Sahih / Quranic / Jayyid), virtue commentary |
 | **Categories** | Morning & Evening Adhkar, Protection & Healing, Meals, Travel, Home/Masjid, Sleep, Forgiveness, Gratitude, Ramadan & Fasting, Evil Eye & Envy |
-| **Search** | Real-time search that filters cards and hides empty category sections |
 | **Bookmarks** | Favourite duas saved to localStorage; accessible from the Bookmarks panel |
 | **Tasbeeh Counter** | Digital counter with preset dhikr phrases (SubhanAllah, Alhamdulillah, Allahu Akbar, etc.), haptic feedback, and configurable targets |
 | **Prayer Times** | GPS-based times using the [Adhan](https://github.com/batoulapps/adhan-js) library; countdown to next prayer; prayer notification toggle |
@@ -27,8 +26,8 @@
 | **Multi-language** | English ↔ Pashto toggle; Arabic text always displayed |
 | **Dark / Light Theme** | Full CSS variable theming; persisted to localStorage |
 | **Adjustable Arabic Font Size** | Font-scale control in toolbar |
-| **Share as Image** | html2canvas card-to-PNG sharing via Web Share API |
-| **Offline PWA** | Service worker (cache-first, v22) + Web App Manifest; installable on Android/iOS/desktop |
+| **Share as Image** | html2canvas (bundled locally, SRI-pinned) card-to-PNG sharing via Web Share API |
+| **Offline PWA** | Service worker (cache-first, v113) + Web App Manifest; installable on Android/iOS/desktop |
 | **Privacy First** | No account, no ads, no tracking; all data stored locally |
 | **Google Play Store listing** | `STORE_LISTING.md` ready; screenshots captured |
 
@@ -40,6 +39,18 @@
 - **Pashto parser bug** — Stray multiline string fragment in `pashto.js` caused a JS parse error; corrected.
 - **Pashto translations** — Comprehensive review pass: corrected spelling (بی→بې, چی→چې), honorifics (ﷺ, رضي الله عنه), and natural grammar across all 63 duas.
 - **Search empty-section hiding** — `filterDuas()` now hides section headers when no matching cards exist.
+
+---
+
+## Testing
+
+| Suite | Command | What it covers |
+|---|---|---|
+| Unit / static (34 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache) |
+| End-to-end (14 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline |
+
+Both suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
+Locally, `CHROME_PATH=/path/to/chrome npm run test:e2e` uses an installed Chrome instead of downloading one.
 
 ---
 

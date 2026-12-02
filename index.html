@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://cdn.islamic.network https://everyayah.com https://verses.quran.com https://archive.org https://*.archive.org https://*.sndcdn.com; connect-src 'self' https://mohhp.github.io https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://verses.quran.com https://nominatim.openstreetmap.org https://archive.org https://*.archive.org https://*.sndcdn.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a1210">
     <meta name="description" content="Al-Falah: essential duas, Quran reading, tasbeeh, prayer times, and Qibla in English and Pashto.">
@@ -13,7 +15,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="styles.css?v=20260310o">
+    <link rel="stylesheet" href="styles.css?v=20261202a">
 </head>
 
     <body class="startup-blocked">
@@ -25,13 +27,13 @@
         </svg>
         <span class="splash-fa-lg">ف</span>
     </div>
-    <div class="splash-title">Al-Falah</div>
+    <div class="splash-title" data-ps="الفلاح">Al-Falah</div>
     <div class="splash-subtitle">حي على الفلاح</div>
     <div class="splash-credit">المهندس محمد فلاح</div>
 </div>
 
 <!-- Skip to content for accessibility -->
-<a href="#mainContainer" class="skip-link" id="skipLink">Skip to Duas</a>
+<a href="#mainContainer" class="skip-link" id="skipLink" data-ps="دعاګانو ته ورشئ">Skip to Duas</a>
 
 <!-- ===== TOP NAVIGATION ===== -->
 <nav class="top-nav" id="topNav" aria-label="Top navigation">
@@ -42,7 +44,7 @@
             </svg>
         </div>
         <div class="fallah-text">
-            <span class="fallah-brand" id="topBrandText">Al-Falah</span>
+            <span class="fallah-brand" id="topBrandText" data-ps="الفلاح">Al-Falah</span>
         </div>
     </div>
 </nav>
@@ -55,7 +57,7 @@
 <!-- ===== MAIN CONTENT ===== -->
 <div class="app-content" id="appContent">
 <div class="container home-panel panel active" id="mainContainer" data-main-mode="home" role="main" aria-label="Al-Falah content">
-    <div class="pull-refresh-indicator" id="pullRefreshIndicator" aria-hidden="true">↻ Pull to refresh</div>
+    <div class="pull-refresh-indicator" id="pullRefreshIndicator" aria-hidden="true" data-ps="↻ د تازه کولو لپاره کش کړئ">↻ Pull to refresh</div>
 
     <section class="home-dashboard" id="homeDashboard">
         <div class="home-ambient-overlay" aria-hidden="true"></div>
@@ -63,7 +65,7 @@
             <svg class="home-falah-crescent-svg" width="24" height="24" viewBox="0 0 24 24" fill="#C9A84C" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
-            <span class="home-falah-text">Al-Falah</span>
+            <span class="home-falah-text" data-ps="الفلاح">Al-Falah</span>
         </button>
         <div class="home-greeting-tile" id="homeGreetingTile">
             <div class="home-greeting-salam" aria-label="Assalamu Alaikum">السلام عليكم</div>
@@ -1552,6 +1554,58 @@
         </div>
     </div>
 
+    <!-- DUA 28: Jibril's Healing Dua -->
+    <div class="dua-card" data-categories="wellbeing" data-keywords="healing sick illness cure shifa doctor hospital ruqyah jibril final illness" data-id="28">
+        <div class="card-header" onclick="toggleCard(this)" tabindex="0" role="button" aria-expanded="false">
+            <div class="card-header-left">
+                <div class="dua-number">28</div>
+                <div class="card-title-group">
+                    <div class="dua-title">Jibril's Healing Dua <span class="auth-badge badge-sahih">Sahih</span></div>
+                    <div class="dua-category-tag">He ﷺ Repeated This Until His Soul Was Taken • Bukhari 5741</div>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="card-action-btn bookmark-btn" onclick="event.stopPropagation(); toggleBookmark(28)" title="Bookmark">☆</button>
+                <span class="expand-icon">▾</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="card-body-inner">
+                <div class="ornament-divider"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+                <div class="arabic-container">
+                    <div class="arabic-text">اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَأْسِ اشْفِ أَنْتَ الشَّافِي لَا شَافِيَ إِلَّا أَنْتَ شِفَاءً لَا يُغَادِرُ سَقَمًا</div>
+                </div>
+                <div class="transliteration">Allāhumma Rabban-nāsi mudhhibal-ba's, ishfi antas-Shāfī lā shāfiya illā anta shifā'an lā yughādiru saqamā.</div>
+                <div class="translation">"O Allah, Lord of mankind, Remover of hardship, heal — You are the Healer. No healer but You; a healing that leaves no ailment."</div>
+                <div class="reference">
+                    <span class="ref-icon">📖</span>
+                    <span class="ref-text">Bukhari 5741 · Muslim 2191</span>
+                </div>
+                <div class="virtue-tag"><span class="gem">💎</span> 'Ā'ishah رضي الله عنها: "He kept repeating this until his soul was taken." Use when visiting the sick or making ruqyah.</div>
+                <div class="copy-row">
+                    <button class="action-btn" onclick="copyText(this, 'اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَأْسِ اشْفِ أَنْتَ الشَّافِي لَا شَافِيَ إِلَّا أَنْتَ شِفَاءً لَا يُغَادِرُ سَقَمًا')">📋 Copy Arabic</button>
+                    <button class="action-btn" onclick="shareDua(28)">↗ Share</button>
+                    <button class="action-btn" onclick="markRead(this, 28)">✓ Mark Read</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!-- ===== SECTION 6: PROPHETS' DUAS ===== -->
+    <!-- ══════════════════════════════════════════ -->
+      <div class="section-header" data-section="prophets" onclick="toggleSection(this)">
+        <div class="section-ornament">
+            <span class="orn-line"></span>
+            <span class="orn-center" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M15.5 4.5a7.5 7.5 0 1 0 0 15 6.2 6.2 0 1 1 0-15Z"></path><path d="m8 8 1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L5 10.3l2-.3 1-2Z"></path></svg></span>
+            <span class="orn-line"></span>
+        </div>
+        <div class="section-title">Duas of the Prophets</div>
+        <div class="section-subtitle">Treasured supplications from the chosen ones</div>
+        <div class="section-toggle">▾</div>
+        <div class="section-collapse-hint">tap to collapse</div>
+    </div>
+
     <!-- DUA 29: Musa - Expand My Chest -->
     <div class="dua-card" data-categories="prophets,quran" data-keywords="musa moses expand chest ease task tongue speech exam presentation meeting" data-id="29">
         <div class="card-header" onclick="toggleCard(this)" tabindex="0" role="button" aria-expanded="false">
@@ -1727,7 +1781,7 @@
                     <span class="ref-icon">📖</span>
                     <span class="ref-text">Quran 3:38</span>
                 </div>
-                <div class="virtue-tag"><span class="gem">💎</span> Allah answered Zakarriya عليه السلام immediately — Yahya عليه السلام was born to a father past old age and a barren mother. Recite this dua; Allah hears every supplication, samiūud-du’ā’ — and no biological limit applies to His will.</div>
+                <div class="virtue-tag"><span class="gem">💎</span> Allah answered Zakariyya عليه السلام immediately — Yahya عليه السلام was born to a father past old age and a barren mother. Recite this dua; Allah hears every supplication, Samīʿ ad-duʿāʾ — and no biological limit applies to His will.</div>
                 <div class="copy-row">
                     <button class="action-btn" onclick="copyText(this, 'رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ')">📋 Copy Arabic</button>
                     <button class="action-btn" onclick="shareDua(33)">↗ Share</button>
@@ -2448,7 +2502,7 @@
                     <span class="ref-icon">📖</span>
                     <span class="ref-text">Quran 43:13-14 · Muslim 1342</span>
                 </div>
-                <div class="virtue-tag"><span class="gem">💎</span> The Prophet ﷺ made it a sunnah for every traveller — by camel, ship, or car. The reminder “to our Lord we will return” transforms every journey into an act of tawakul, making even a daily commute a form of remembrance.</div>
+                <div class="virtue-tag"><span class="gem">💎</span> The Prophet ﷺ made it a sunnah for every traveller — by camel, ship, or car. The reminder “to our Lord we will return” transforms every journey into an act of tawakkul, making even a daily commute a form of remembrance.</div>
                 <div class="how-to-box"><strong>When to recite:</strong> When you first sit in a vehicle — car, bus, plane, or any transport. The Sunnah continues: say 3× Alhamdulillah then once Allahu Akbar.</div>
                 <div class="how-to-box how-to-box-ps"><strong>کله ووایئ:</strong> کار، بس، الوتکې یا بله وسیله کې کیناستو پر مهال ووایئ. وروسته ۳ ځله الحمدلله، یو ځل الله اکبر ووایئ.</div>
                 <div class="copy-row">
@@ -3057,7 +3111,7 @@
 
 <!-- ===== TASBEEH PANEL ===== -->
 <div class="tasbeeh-panel panel" onclick="if(event.target === this) closeTasbeeh()">
-    <button class="panel-back-btn" onclick="closeTasbeeh()" aria-label="Back">← Back / ← بیرته</button>
+    <button class="panel-back-btn" onclick="closeTasbeeh()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     <div class="tasbeeh-title">Digital Tasbeeh</div>
     <div class="dhikr-selector" id="dhikrSelector"></div>
     <div class="tasbeeh-arabic" id="tasbeehArabic">سُبْحَانَ ٱللَّهِ</div>
@@ -3092,14 +3146,14 @@
 <!-- ===== ETIQUETTE PANEL ===== -->
 <div class="etiquette-panel panel" onclick="if(event.target === this) closeEtiquette()">
     <div class="etiquette-content">
-        <button class="panel-back-btn" onclick="closeEtiquette()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeEtiquette()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
 <!-- ===== ROUTINE PANEL ===== -->
 <div class="routine-panel panel" onclick="if(event.target === this) closeRoutine()">
     <div class="routine-content">
-        <button class="panel-back-btn" onclick="closeRoutine()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeRoutine()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
@@ -3107,7 +3161,7 @@
 <div class="prayer-panel panel" onclick="if(event.target === this) closePrayer()">
     <div class="prayer-panel-content" id="prayerPanelContent">
         <div class="panel-loading-overlay" id="prayerPanelLoading" aria-hidden="true">Loading…</div>
-        <button class="panel-back-btn" onclick="closePrayer()" aria-label="Back" style="align-self:flex-start;flex-shrink:0;">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closePrayer()" aria-label="Back" data-ps="→ بیرته" style="align-self:flex-start;flex-shrink:0;">← Back</button>
         <div class="prayer-subtabs" id="prayerSubtabs" role="tablist" aria-label="Prayer sections">
             <button type="button" class="prayer-subtab active" id="prayerSubtabTimes" data-prayer-tab="times" role="tab" aria-selected="true"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="prayer-subtab-label">Times</span></button>
             <button type="button" class="prayer-subtab" id="prayerSubtabQibla" data-prayer-tab="qibla" role="tab" aria-selected="false"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.8 9.2l-4.6 1.8 1.8 4.6 2.8-6.4z"/></svg></span><span class="prayer-subtab-label">Qibla</span></button>
@@ -3142,7 +3196,7 @@
             <div class="prayer-times-grid" id="prayerTimesGrid"></div>
             <div class="prayer-calc-settings" id="prayerCalcSettings">
                 <div class="prayer-calc-row">
-                    <label class="prayer-calc-label" for="prayerCalcMethod">Calculation method</label>
+                    <label class="prayer-calc-label" for="prayerCalcMethod" data-ps="د حساب طریقه">Calculation method</label>
                     <select id="prayerCalcMethod" class="prayer-calc-select">
                         <option value="MuslimWorldLeague">Muslim World League</option>
                         <option value="Egyptian">Egyptian General Authority</option>
@@ -3159,7 +3213,7 @@
                     </select>
                 </div>
                 <div class="prayer-calc-row">
-                    <label class="prayer-calc-label" for="prayerCalcMadhab">Asr time</label>
+                    <label class="prayer-calc-label" for="prayerCalcMadhab" data-ps="د مازدیګر وخت">Asr time</label>
                     <select id="prayerCalcMadhab" class="prayer-calc-select">
                         <option value="Shafi">Standard / Shafi (shadow = 1×)</option>
                         <option value="Hanafi">Later / Hanafi (shadow = 2×)</option>
@@ -3280,7 +3334,7 @@
 
 <div class="about-panel panel" onclick="if(event.target===this) closeAboutPanel()">
     <div class="about-panel-content" id="aboutPanelContent">
-        <button class="panel-back-btn" onclick="closeAboutPanel()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeAboutPanel()" aria-label="Back" data-ps="→ بیرته">← Back</button>
         <div class="about-logo-mark">
             <div class="fallah-mark">
                 <div class="fallah-crescent"></div>
@@ -3313,7 +3367,7 @@
 <!-- ===== QURAN PANEL ===== -->
 <div class="quran-panel panel" onclick="if(event.target === this) closeQuran()">
     <div class="quran-panel-content" id="quranPanelContent">
-        <button class="panel-back-btn" onclick="closeQuran()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeQuran()" aria-label="Back" data-ps="→ بیرته">← Back</button>
         <div class="panel-loading-overlay" id="quranPanelLoading" aria-hidden="true">Loading…</div>
         <div class="quran-shell">
             <div class="quran-top-progress" id="quranTopProgress">
@@ -3393,8 +3447,8 @@
             <div class="quran-bottom-progress" id="quranBottomProgress">
                 <div class="quran-bottom-progress-track"><span id="quranBottomProgressFill"></span></div>
                 <div class="quran-bottom-progress-meta">
-                    <span class="quran-bottom-progress-current" id="quranBottomProgressCurrent">Surah 1 · Ayah 1</span>
-                    <span class="quran-bottom-progress-last" id="quranBottomProgressLast">Last read: Surah 1, Ayah 1</span>
+                    <span class="quran-bottom-progress-current" id="quranBottomProgressCurrent" data-ps="سورت ۱ · آیت ۱">Surah 1 · Ayah 1</span>
+                    <span class="quran-bottom-progress-last" id="quranBottomProgressLast" data-ps="وروستی لوستل: سورت ۱، آیت ۱">Last read: Surah 1, Ayah 1</span>
                 </div>
             </div>
         </div>
@@ -3542,15 +3596,16 @@
 </div>
 
 <!-- ===== PASHTO LANGUAGE SUPPORT ===== -->
-<script src="pashto.js"></script>
+<script src="pashto.js?v=20261202a"></script>
 <script src="pashto-translation-player.js?v=20260309c"></script>
-<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<script src="vendor/adhan.umd.min.js" integrity="sha384-GeFOMqrI151l2Qij2/14tUSIz2JXO7LEU+351FVjxD15CgX/7mp9w84GxJY0F1Gc"></script>
+<script src="vendor/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" defer></script>
 
 <!-- ══════════════════════════════════════════ -->
 <!-- ===== JAVASCRIPT ENGINE ===== -->
 <!-- ══════════════════════════════════════════ -->
 <!-- Production assets (active) -->
-    <script src="app.js?v=20260310k"></script>
+    <script src="app.js?v=20261202a"></script>
 <!-- Source assets (fallback for local debugging) -->
 <!-- <script src="app.js?v=20260306k"></script> -->
 
