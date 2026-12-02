@@ -13,7 +13,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="styles.css?v=20260315a">
+    <link rel="stylesheet" href="styles.css?v=20261202a">
 </head>
 
     <body class="startup-blocked">
@@ -31,7 +31,7 @@
 </div>
 
 <!-- Skip to content for accessibility -->
-<a href="#mainContainer" class="skip-link" id="skipLink">Skip to Duas</a>
+<a href="#mainContainer" class="skip-link" id="skipLink" data-ps="دعاګانو ته ورشئ">Skip to Duas</a>
 
 <!-- ===== TOP NAVIGATION ===== -->
 <nav class="top-nav" id="topNav" aria-label="Top navigation">
@@ -55,7 +55,7 @@
 <!-- ===== MAIN CONTENT ===== -->
 <div class="app-content" id="appContent">
 <div class="container home-panel panel active" id="mainContainer" data-main-mode="home" role="main" aria-label="Al-Falah content">
-    <div class="pull-refresh-indicator" id="pullRefreshIndicator" aria-hidden="true">↻ Pull to refresh</div>
+    <div class="pull-refresh-indicator" id="pullRefreshIndicator" aria-hidden="true" data-ps="↻ د تازه کولو لپاره کش کړئ">↻ Pull to refresh</div>
 
     <section class="home-dashboard" id="homeDashboard">
         <div class="home-ambient-overlay" aria-hidden="true"></div>
@@ -63,7 +63,7 @@
             <svg class="home-falah-crescent-svg" width="24" height="24" viewBox="0 0 24 24" fill="#C9A84C" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
-            <span class="home-falah-text">Al-Falah</span>
+            <span class="home-falah-text" data-ps="الفلاح">Al-Falah</span>
         </button>
         <div class="home-greeting-tile" id="homeGreetingTile">
             <div class="home-greeting-salam" aria-label="Assalamu Alaikum">السلام عليكم</div>
@@ -3194,7 +3194,7 @@
             <div class="prayer-times-grid" id="prayerTimesGrid"></div>
             <div class="prayer-calc-settings" id="prayerCalcSettings">
                 <div class="prayer-calc-row">
-                    <label class="prayer-calc-label" for="prayerCalcMethod">Calculation method</label>
+                    <label class="prayer-calc-label" for="prayerCalcMethod" data-ps="د حساب طریقه">Calculation method</label>
                     <select id="prayerCalcMethod" class="prayer-calc-select">
                         <option value="MuslimWorldLeague">Muslim World League</option>
                         <option value="Egyptian">Egyptian General Authority</option>
@@ -3211,7 +3211,7 @@
                     </select>
                 </div>
                 <div class="prayer-calc-row">
-                    <label class="prayer-calc-label" for="prayerCalcMadhab">Asr time</label>
+                    <label class="prayer-calc-label" for="prayerCalcMadhab" data-ps="د مازدیګر وخت">Asr time</label>
                     <select id="prayerCalcMadhab" class="prayer-calc-select">
                         <option value="Shafi">Standard / Shafi (shadow = 1×)</option>
                         <option value="Hanafi">Later / Hanafi (shadow = 2×)</option>
@@ -3445,8 +3445,8 @@
             <div class="quran-bottom-progress" id="quranBottomProgress">
                 <div class="quran-bottom-progress-track"><span id="quranBottomProgressFill"></span></div>
                 <div class="quran-bottom-progress-meta">
-                    <span class="quran-bottom-progress-current" id="quranBottomProgressCurrent">Surah 1 · Ayah 1</span>
-                    <span class="quran-bottom-progress-last" id="quranBottomProgressLast">Last read: Surah 1, Ayah 1</span>
+                    <span class="quran-bottom-progress-current" id="quranBottomProgressCurrent" data-ps="سورت ۱ · آیت ۱">Surah 1 · Ayah 1</span>
+                    <span class="quran-bottom-progress-last" id="quranBottomProgressLast" data-ps="وروستی لوستل: سورت ۱، آیت ۱">Last read: Surah 1, Ayah 1</span>
                 </div>
             </div>
         </div>
@@ -3594,7 +3594,7 @@
 </div>
 
 <!-- ===== PASHTO LANGUAGE SUPPORT ===== -->
-<script src="pashto.js"></script>
+<script src="pashto.js?v=20261202a"></script>
 <script src="pashto-translation-player.js?v=20260309c"></script>
 <script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
 
@@ -3602,7 +3602,7 @@
 <!-- ===== JAVASCRIPT ENGINE ===== -->
 <!-- ══════════════════════════════════════════ -->
 <!-- Production assets (active) -->
-    <script src="app.js?v=20260315a"></script>
+    <script src="app.js?v=20261202a"></script>
 <!-- Source assets (fallback for local debugging) -->
 <!-- <script src="app.js?v=20260306k"></script> -->
 

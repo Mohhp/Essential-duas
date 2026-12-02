@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-falah-v112';
+const CACHE_NAME = 'al-falah-v113';
 const QURAN_AUDIO_CACHE = 'crown-quran-audio-v1';
 const QURAN_AUDIO_RUNTIME_META_CACHE = 'crown-quran-audio-meta-v1';
 const QURAN_AUDIO_RUNTIME_META_URL = '/__quran-audio-runtime-meta__';
@@ -321,7 +321,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.filter(k => k !== CACHE_NAME && k !== PRAYER_REMINDER_STATE_CACHE && k !== QURAN_AUDIO_RUNTIME_META_CACHE).map(k => caches.delete(k))
+        keys.filter(k => k !== CACHE_NAME && k !== PRAYER_REMINDER_STATE_CACHE && k !== QURAN_AUDIO_RUNTIME_META_CACHE && k !== QURAN_AUDIO_CACHE).map(k => caches.delete(k))
       );
     }).then(async () => {
       await restorePrayerReminderState();

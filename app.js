@@ -144,7 +144,8 @@
         return getPreferredLang() === 'ps';
     }
 
-    const ARABIC_INDIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    const ARABIC_INDIC_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    const ARABIC_INDIC_DIGITS_LEGACY = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
     const WESTERN_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
     let digitLocalizationObserver = null;
     let digitLocalizationBusy = false;
@@ -156,12 +157,15 @@
     }
 
     function toArabicNumerals(str) {
-        return String(str).replace(/[0-9]/g, (d) => ARABIC_INDIC_DIGITS[Number(d)]);
+        return String(str)
+            .replace(/[٠-٩]/g, (d) => ARABIC_INDIC_DIGITS[ARABIC_INDIC_DIGITS_LEGACY.indexOf(d)])
+            .replace(/[0-9]/g, (d) => ARABIC_INDIC_DIGITS[Number(d)]);
     }
 
     function toWesternNumerals(str) {
-        return String(str).replace(/[٠-٩]/g, (d) => {
-            const idx = ARABIC_INDIC_DIGITS.indexOf(d);
+        return String(str).replace(/[٠-٩۰-۹]/g, (d) => {
+            let idx = ARABIC_INDIC_DIGITS.indexOf(d);
+            if (idx < 0) idx = ARABIC_INDIC_DIGITS_LEGACY.indexOf(d);
             return idx >= 0 ? WESTERN_DIGITS[idx] : d;
         });
     }
@@ -1939,7 +1943,7 @@ window.filterCategory = function(cat, btn) {
         const indexDisplay = DUA_SWIPE_STATE.index + 1;
         const total = DUA_SWIPE_STATE.ids.length;
         const progressLabel = isPashtoMode()
-            ? `${localizeDigits(indexDisplay)} از ${localizeDigits(total)}`
+            ? `${localizeDigits(indexDisplay)} له ${localizeDigits(total)} څخه`
             : `${indexDisplay} ${texts.of} ${total}`;
 
         const slide = document.createElement('div');
@@ -1952,7 +1956,7 @@ window.filterCategory = function(cat, btn) {
         const topMeta = document.createElement('div');
         topMeta.className = 'dua-swipe-meta';
         topMeta.innerHTML = `
-            <div class="dua-swipe-count">${progressLabel}</div>
+            <div class="dua-swipe-count" dir="${isPashtoMode() ? 'rtl' : 'ltr'}">${progressLabel}</div>
             <div class="dua-swipe-read ${isRead ? 'active' : ''}" data-role="read-indicator">${isRead ? texts.read : texts.markRead}</div>
         `;
 
@@ -3472,7 +3476,8 @@ window.filterCategory = function(cat, btn) {
                 .replace(/أ/g, 'ا')
                 .replace(/إ/g, 'ا')
                 .replace(/آ/g, 'ا')
-                .replace(/ى/g, 'ي');
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه');
 
             const monthMapEnglish = {
                 'محرم': 'Muharram',
@@ -3512,7 +3517,8 @@ window.filterCategory = function(cat, btn) {
             const hijriDay = String(hijriDayRaw || '').replace(/\D+/g, '') || hijriDayRaw;
             const hijriYear = String(hijriYearRaw || '').replace(/\s*(AH|BC|هـ)/gi, '').replace(/\D+/g, '') || hijriYearRaw;
 
-            const greg = new Intl.DateTimeFormat(gregLocale, {
+            const greg = new Intl.DateTimeFormat('en-US', {
+                calendar: 'gregory',
                 month: 'long',
                 day: 'numeric',
                 year: 'numeric'
@@ -4426,8 +4432,8 @@ window.filterCategory = function(cat, btn) {
         if (labelEl) labelEl.textContent = isPS ? '📜 ورځنی حدیث ✨' : '📜 Hadith of the Day ✨';
         if (arabicEl)  arabicEl.textContent  = h.arabic;
         textEl.textContent = isPS ? h.pashto : h.english;
-        sourceEl.textContent = '— ' + h.source;
-        if (narratorEl) narratorEl.textContent = (isPS ? 'روایت: ' : 'Narrated by ') + h.narrator;
+        sourceEl.textContent = '— ' + (isPS && typeof window.localizeRefText === 'function' ? window.localizeRefText(h.source) : h.source);
+        if (narratorEl) narratorEl.textContent = (isPS ? 'روایت: ' : 'Narrated by ') + (isPS && typeof window.localizeNarrator === 'function' ? window.localizeNarrator(h.narrator) : h.narrator);
         if (copyLabel)  copyLabel.textContent  = isPS ? 'کاپي' : 'Copy';
         if (shareLabel) shareLabel.textContent = isPS ? 'شریک' : 'Share';
         if (seeAllBtn)  seeAllBtn.textContent  = isPS ? 'ټول حدیثونه ›' : 'See All ›';
