@@ -47,7 +47,7 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit / static (34 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache) |
+| Unit / static (36 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy) |
 | End-to-end (15 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline |
 
 Both suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
