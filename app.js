@@ -2604,8 +2604,8 @@ window.filterCategory = function(cat, btn) {
                 ? `<button class="dhikr-delete-btn" onclick="event.stopPropagation();deleteCustomDhikr(${customIdx})" title="${isPS ? 'ړنګول' : 'Delete'}" aria-label="${isPS ? 'ړنګول' : 'Delete'}">🗑</button>`
                 : '';
             return `<div class="dhikr-option${i === currentDhikrIndex ? ' active' : ''}${isCustom ? ' dhikr-custom' : ''}" onclick="selectDhikr(${i})">
-                <div class="dhikr-option-ar">${d.ar}</div>
-                <div class="dhikr-option-en">${d.en}</div>${deleteBtn}
+                <div class="dhikr-option-ar">${isCustom ? escapeHtml(d.ar) : d.ar}</div>
+                <div class="dhikr-option-en">${isCustom ? escapeHtml(d.en) : d.en}</div>${deleteBtn}
             </div>`;
         }).join('') + (customList.length < 5 ? `
             <div class="dhikr-option dhikr-add-btn" onclick="openCustomDhikrModal()" title="${isPS ? 'نوی ذکر ولیکئ' : 'Add custom dhikr'}">
@@ -5200,7 +5200,7 @@ window.filterCategory = function(cat, btn) {
             pp.className = 'progress-panel';
             pp.setAttribute('onclick', 'if(event.target===this) closeProgress()');
             pp.innerHTML = `
-                <button class="panel-back-btn" onclick="closeProgress()">← Back / ← بیرته</button>
+                <button class="panel-back-btn" onclick="closeProgress()">${isPashtoMode() ? '→ بیرته' : '← Back'}</button>
                 <div class="progress-panel-content" id="progressPanelContent"></div>`;
             document.body.appendChild(pp);
         }

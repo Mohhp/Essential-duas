@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: https://cdn.islamic.network https://everyayah.com https://verses.quran.com https://archive.org https://*.archive.org https://*.sndcdn.com; connect-src 'self' https://mohhp.github.io https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://verses.quran.com https://nominatim.openstreetmap.org https://archive.org https://*.archive.org https://*.sndcdn.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a1210">
     <meta name="description" content="Al-Falah: essential duas, Quran reading, tasbeeh, prayer times, and Qibla in English and Pashto.">
@@ -25,7 +27,7 @@
         </svg>
         <span class="splash-fa-lg">ف</span>
     </div>
-    <div class="splash-title">Al-Falah</div>
+    <div class="splash-title" data-ps="الفلاح">Al-Falah</div>
     <div class="splash-subtitle">حي على الفلاح</div>
     <div class="splash-credit">المهندس محمد فلاح</div>
 </div>
@@ -42,7 +44,7 @@
             </svg>
         </div>
         <div class="fallah-text">
-            <span class="fallah-brand" id="topBrandText">Al-Falah</span>
+            <span class="fallah-brand" id="topBrandText" data-ps="الفلاح">Al-Falah</span>
         </div>
     </div>
 </nav>
@@ -3109,7 +3111,7 @@
 
 <!-- ===== TASBEEH PANEL ===== -->
 <div class="tasbeeh-panel panel" onclick="if(event.target === this) closeTasbeeh()">
-    <button class="panel-back-btn" onclick="closeTasbeeh()" aria-label="Back">← Back / ← بیرته</button>
+    <button class="panel-back-btn" onclick="closeTasbeeh()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     <div class="tasbeeh-title">Digital Tasbeeh</div>
     <div class="dhikr-selector" id="dhikrSelector"></div>
     <div class="tasbeeh-arabic" id="tasbeehArabic">سُبْحَانَ ٱللَّهِ</div>
@@ -3144,14 +3146,14 @@
 <!-- ===== ETIQUETTE PANEL ===== -->
 <div class="etiquette-panel panel" onclick="if(event.target === this) closeEtiquette()">
     <div class="etiquette-content">
-        <button class="panel-back-btn" onclick="closeEtiquette()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeEtiquette()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
 <!-- ===== ROUTINE PANEL ===== -->
 <div class="routine-panel panel" onclick="if(event.target === this) closeRoutine()">
     <div class="routine-content">
-        <button class="panel-back-btn" onclick="closeRoutine()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeRoutine()" aria-label="Back" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
@@ -3159,7 +3161,7 @@
 <div class="prayer-panel panel" onclick="if(event.target === this) closePrayer()">
     <div class="prayer-panel-content" id="prayerPanelContent">
         <div class="panel-loading-overlay" id="prayerPanelLoading" aria-hidden="true">Loading…</div>
-        <button class="panel-back-btn" onclick="closePrayer()" aria-label="Back" style="align-self:flex-start;flex-shrink:0;">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closePrayer()" aria-label="Back" data-ps="→ بیرته" style="align-self:flex-start;flex-shrink:0;">← Back</button>
         <div class="prayer-subtabs" id="prayerSubtabs" role="tablist" aria-label="Prayer sections">
             <button type="button" class="prayer-subtab active" id="prayerSubtabTimes" data-prayer-tab="times" role="tab" aria-selected="true"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="prayer-subtab-label">Times</span></button>
             <button type="button" class="prayer-subtab" id="prayerSubtabQibla" data-prayer-tab="qibla" role="tab" aria-selected="false"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.8 9.2l-4.6 1.8 1.8 4.6 2.8-6.4z"/></svg></span><span class="prayer-subtab-label">Qibla</span></button>
@@ -3332,7 +3334,7 @@
 
 <div class="about-panel panel" onclick="if(event.target===this) closeAboutPanel()">
     <div class="about-panel-content" id="aboutPanelContent">
-        <button class="panel-back-btn" onclick="closeAboutPanel()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeAboutPanel()" aria-label="Back" data-ps="→ بیرته">← Back</button>
         <div class="about-logo-mark">
             <div class="fallah-mark">
                 <div class="fallah-crescent"></div>
@@ -3365,7 +3367,7 @@
 <!-- ===== QURAN PANEL ===== -->
 <div class="quran-panel panel" onclick="if(event.target === this) closeQuran()">
     <div class="quran-panel-content" id="quranPanelContent">
-        <button class="panel-back-btn" onclick="closeQuran()" aria-label="Back">← Back / ← بیرته</button>
+        <button class="panel-back-btn" onclick="closeQuran()" aria-label="Back" data-ps="→ بیرته">← Back</button>
         <div class="panel-loading-overlay" id="quranPanelLoading" aria-hidden="true">Loading…</div>
         <div class="quran-shell">
             <div class="quran-top-progress" id="quranTopProgress">
@@ -3596,7 +3598,8 @@
 <!-- ===== PASHTO LANGUAGE SUPPORT ===== -->
 <script src="pashto.js?v=20261202a"></script>
 <script src="pashto-translation-player.js?v=20260309c"></script>
-<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<script src="vendor/adhan.umd.min.js" integrity="sha384-GeFOMqrI151l2Qij2/14tUSIz2JXO7LEU+351FVjxD15CgX/7mp9w84GxJY0F1Gc"></script>
+<script src="vendor/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" defer></script>
 
 <!-- ══════════════════════════════════════════ -->
 <!-- ===== JAVASCRIPT ENGINE ===== -->
