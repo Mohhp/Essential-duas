@@ -147,3 +147,10 @@ test('TC-E11 app works offline after first visit (service worker)', async ({ pag
   await context.setOffline(false);
 });
 
+test('TC-E12 Pashto category cards show their dua counts', async ({ page }) => {
+  await open(page, 'ps');
+  await nav(page, 'duas');
+  await page.waitForTimeout(800);
+  await expect(page.locator('.cat-card[data-cat="all"] .cat-card-count')).toHaveText('۶۳ دعاګانې');
+  await expect(page.locator('#favoritesTileCount')).toHaveText('د ♡ کولو سره دعا خوندي کړئ');
+});

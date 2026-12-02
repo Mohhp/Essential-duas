@@ -8984,9 +8984,13 @@ window.filterCategory = function(cat, btn) {
                 const lng = pos.coords.longitude;
                 let city = '';
                 let geodata = null;
-                // Reverse geocode for city name
+                // Reverse geocode for city name. Only a rounded position (2 decimal
+                // places, roughly 1 km) is sent, which is enough to name the town;
+                // prayer times are still calculated from the exact position on the device.
                 try {
-                    const resp = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&zoom=10`, {}, 10000);
+                    const approxLat = lat.toFixed(2);
+                    const approxLng = lng.toFixed(2);
+                    const resp = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?lat=${approxLat}&lon=${approxLng}&format=json&zoom=10`, {}, 10000);
                     if (!resp.ok) throw new Error('Reverse geocoding failed');
                     geodata = await resp.json();
                     city = geodata.address?.city || geodata.address?.town || geodata.address?.village || geodata.address?.state || '';
