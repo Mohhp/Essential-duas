@@ -54,7 +54,8 @@ function duaCards(html = read('index.html')) {
     const attr = (name) => (m[1].match(new RegExp(name + '="([^"]*)"')) || [])[1];
     const text = (cls) => {
       const t = body.match(new RegExp('class="' + cls + '"[^>]*>([\\s\\S]*?)</'));
-      return t ? t[1].replace(/<[^>]+>/g, '').trim() : '';
+      // Strip tags, then any stray angle brackets, so no partial tag can survive.
+      return t ? t[1].replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim() : '';
     };
     return {
       id: Number(attr('data-id')),
