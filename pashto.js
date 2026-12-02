@@ -905,7 +905,8 @@ function applyLanguage(lang) {
     // Category grid cards
     document.querySelectorAll('.cat-card').forEach(card => {
         const cat = card.getAttribute('data-cat');
-        if (!cat) return;
+        // Favourites tile text is owned by updateFavoritesTile() in app.js
+        if (!cat || cat === 'favorites') return;
         const nameEl = card.querySelector('.cat-card-name');
         const countEl = card.querySelector('.cat-card-count');
         if (nameEl) {
@@ -914,7 +915,9 @@ function applyLanguage(lang) {
         }
         if (countEl) {
             if (!countEl.getAttribute('data-en')) countEl.setAttribute('data-en', countEl.textContent);
-            let num = countEl.textContent.replace(/[^0-9]/g, '');
+            // Read the count from the stored English text: after a first pass the
+            // visible text already holds Pashto digits, which [0-9] does not match.
+            let num = (countEl.getAttribute('data-en') || '').replace(/[^0-9]/g, '');
             if (num && typeof toPashtoDigits === 'function') num = toPashtoDigits(num);
             countEl.textContent = num + ' ' + PS_UI.duasSuffix;
         }
