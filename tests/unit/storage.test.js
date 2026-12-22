@@ -2,7 +2,7 @@
 // Validation of saved data (storage-schema.js) and completeness of the Android package.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { read } = require('./helpers');
+const { read, withoutComments } = require('./helpers');
 const schema = require('../../storage-schema.js');
 
 const fakeStorage = (data) => ({
@@ -50,7 +50,7 @@ test('TC-D05 a blocked or full storage does not stop the app from starting', () 
 test('TC-B01 the Android build packages every script and stylesheet the page loads', () => {
   const gradle = read('android/app/build.gradle.kts');
   const included = [...gradle.match(/include\(([\s\S]*?)\n\s*\)/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  const html = read('index.html').replace(/<!--[\s\S]*?-->/g, '');
+  const html = withoutComments(read('index.html'));
   const files = [...html.matchAll(/(?:<script src|<link rel="stylesheet" href)="([^"?]+)/g)].map((m) => m[1]);
   assert.ok(files.length >= 6);
   for (const f of files) {
@@ -59,7 +59,7 @@ test('TC-B01 the Android build packages every script and stylesheet the page loa
 });
 
 test('TC-B02 the page loads the tested source files, not separate minified copies', () => {
-  const html = read('index.html').replace(/<!--[\s\S]*?-->/g, '');
+  const html = withoutComments(read('index.html'));
   assert.match(html, /<script src="app\.js\?/);
   assert.doesNotMatch(html, /app\.min\.js|styles\.min\.css/);
   assert.doesNotMatch(read('sw.js'), /app\.min\.js|styles\.min\.css/);

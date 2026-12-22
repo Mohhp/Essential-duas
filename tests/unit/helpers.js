@@ -78,4 +78,13 @@ function duaCards(html = read('index.html')) {
   });
 }
 
-module.exports = { ROOT, read, exists, sri384, loadPashto, duaCards };
+// The page without HTML comments, so commented-out tags are not counted.
+function withoutComments(html) {
+  return html.split('<!--').map((part, i) => {
+    if (i === 0) return part;
+    const end = part.indexOf('-->');
+    return end === -1 ? '' : part.slice(end + 3);
+  }).join('');
+}
+
+module.exports = { withoutComments, ROOT, read, exists, sri384, loadPashto, duaCards };
