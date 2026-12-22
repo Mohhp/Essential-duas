@@ -10601,3 +10601,13 @@
             min-height: 24px;
             line-height: 24px;
         }
+
+        /* Pashto: Home cards follow the reading direction. */
+        .lang-ps .dashboard-prayer-card,
+        .lang-ps .dashboard-prayer-strip-card,
+        .lang-ps .dashboard-prayer-strip-head,
+        .lang-ps .dashboard-suggestion-card,
+        .lang-ps .dashboard-quran-streak-card,
+        .lang-ps .more-label {
+            text-align: right;
+        }

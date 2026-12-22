@@ -47,7 +47,7 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit / static (52 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
+| Unit / static (53 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
 | End-to-end (32 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
 
 Both suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
