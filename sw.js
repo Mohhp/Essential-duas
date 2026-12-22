@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-falah-v114';
+const CACHE_NAME = 'al-falah-v115';
 const QURAN_AUDIO_CACHE = 'crown-quran-audio-v1';
 const QURAN_AUDIO_RUNTIME_META_CACHE = 'crown-quran-audio-meta-v1';
 const QURAN_AUDIO_RUNTIME_META_URL = '/__quran-audio-runtime-meta__';
@@ -247,9 +247,8 @@ async function checkDuePrayerReminders(reason = 'manual') {
 const ASSETS = [
   './',
   './index.html',
-  './styles.min.css',
-  './app.min.js',
   './styles.css',
+  './storage-schema.js',
   './app.js',
   './offline.html',
   './privacy.html',
@@ -451,8 +450,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetchWithTimeout(event.request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          // Only successful pages are cached, so an error page never replaces a good copy.
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          }
           return response;
         })
         .catch(() => {
@@ -468,8 +470,11 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetchWithTimeout(event.request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        // Opaque responses (type 'opaque') report ok=false and are not cached here.
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
         return response;
       })
       .catch(() => {

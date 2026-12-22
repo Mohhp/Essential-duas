@@ -15,7 +15,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="stylesheet" href="styles.css?v=20261202b">
+    <link rel="stylesheet" href="styles.css?v=20261222a">
 </head>
 
     <body class="startup-blocked">
@@ -61,7 +61,7 @@
 
     <section class="home-dashboard" id="homeDashboard">
         <div class="home-ambient-overlay" aria-hidden="true"></div>
-        <button class="home-falah-brand" type="button" onclick="handleLogoTap()" aria-label="Go to home">
+        <button class="home-falah-brand" type="button" onclick="handleLogoTap()">
             <svg class="home-falah-crescent-svg" width="24" height="24" viewBox="0 0 24 24" fill="#C9A84C" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
@@ -73,7 +73,7 @@
             <div class="dashboard-date date-display" id="dashboardDate">Rabi al-Awwal 14, 1447</div>
         </div>
 
-        <button class="dashboard-prayer-card" id="dashboardNextPrayerCard" onclick="openPrayerFromDashboard()" aria-label="Open prayer times">
+        <button class="dashboard-prayer-card" id="dashboardNextPrayerCard" onclick="openPrayerFromDashboard()">
             <span class="prayer-watermark" aria-hidden="true">بسم الله الرحمن الرحيم</span>
             <div class="dashboard-prayer-label" id="dashboardPrayerLabel">Next Prayer</div>
             <div class="dashboard-prayer-name" id="dashboardPrayerName">Dhuhr</div>
@@ -82,7 +82,7 @@
             <div class="dashboard-prayer-location" id="dashboardPrayerLocation">London</div>
         </button>
 
-        <button class="dashboard-prayer-strip-card" id="dashboardPrayerStripCard" onclick="openPrayerFromDashboard()" aria-label="Open prayer times overview">
+        <button class="dashboard-prayer-strip-card" id="dashboardPrayerStripCard" onclick="openPrayerFromDashboard()">
             <div class="dashboard-prayer-strip-head" id="dashboardPrayerStripTitle">Today Prayer Times</div>
             <div class="dashboard-prayer-strip" id="dashboardPrayerStrip" role="list">
                 <div class="dashboard-prayer-strip-item" id="dashboardPrayerStrip-fajr" role="listitem" aria-label="Fajr prayer time">
@@ -110,7 +110,7 @@
 
         <div class="ornamental-line" aria-hidden="true">◆</div>
 
-        <button class="dashboard-suggestion-card continue-card" id="dashboardSuggestionCard" aria-label="Continue Quran">
+        <button class="dashboard-suggestion-card continue-card" id="dashboardSuggestionCard">
             <div class="dashboard-suggestion-row">
                 <div class="dashboard-continue-left">
                     <div class="dashboard-continue-kicker" id="dashboardSuggestionKicker">CONTINUE READING</div>
@@ -129,7 +129,7 @@
             </div>
         </button>
 
-        <button class="dashboard-quran-streak-card" id="dashboardQuranStreakCard" onclick="handleBottomNav('quran')" aria-label="Open Quran streak">
+        <button class="dashboard-quran-streak-card" id="dashboardQuranStreakCard" onclick="handleBottomNav('quran')">
             <div class="dashboard-streak-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
             <div class="dashboard-streak-copy">
                 <div class="dashboard-streak-title" id="dashboardQuranStreakText">Quran Streak: 0 days</div>
@@ -137,7 +137,7 @@
             </div>
         </button>
 
-        <button class="dashboard-suggestion-card dashboard-dua-suggestion-card" id="dashboardDuaSuggestionCard" aria-label="Open suggested dua">
+        <button class="dashboard-suggestion-card dashboard-dua-suggestion-card" id="dashboardDuaSuggestionCard">
             <div class="dashboard-suggestion-row">
                 <div class="dashboard-continue-left">
                     <div class="dashboard-continue-kicker" id="dashboardDuaSuggestionKicker">FOR THIS MOMENT</div>
@@ -235,7 +235,7 @@
             <input id="duasSearchInput" class="duas-tab-search" type="search" placeholder="Search duas..." aria-label="Search duas">
         </div>
         <div class="category-grid" id="categoryGrid">
-        <div class="cat-card cat-card-favorites featured" id="favoritesCategoryTile" data-cat="favorites" onclick="openCategory('favorites')" role="button" aria-label="My Favorites">
+        <div class="cat-card cat-card-favorites featured" id="favoritesCategoryTile" data-cat="favorites" onclick="openCategory('favorites')" role="button">
             <div class="cat-card-wave"></div>
             <span class="category-watermark" aria-hidden="true">المفضلة</span>
             <div class="cat-card-icon" aria-hidden="true">
@@ -3111,7 +3111,7 @@
 
 <!-- ===== TASBEEH PANEL ===== -->
 <div class="tasbeeh-panel panel" onclick="if(event.target === this) closeTasbeeh()">
-    <button class="panel-back-btn" onclick="closeTasbeeh()" aria-label="Back" data-ps="→ بیرته">← Back</button>
+    <button class="panel-back-btn" onclick="closeTasbeeh()" data-ps="→ بیرته">← Back</button>
     <div class="tasbeeh-title">Digital Tasbeeh</div>
     <div class="dhikr-selector" id="dhikrSelector"></div>
     <div class="tasbeeh-arabic" id="tasbeehArabic">سُبْحَانَ ٱللَّهِ</div>
@@ -3146,14 +3146,14 @@
 <!-- ===== ETIQUETTE PANEL ===== -->
 <div class="etiquette-panel panel" onclick="if(event.target === this) closeEtiquette()">
     <div class="etiquette-content">
-        <button class="panel-back-btn" onclick="closeEtiquette()" aria-label="Back" data-ps="→ بیرته">← Back</button>
+        <button class="panel-back-btn" onclick="closeEtiquette()" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
 <!-- ===== ROUTINE PANEL ===== -->
 <div class="routine-panel panel" onclick="if(event.target === this) closeRoutine()">
     <div class="routine-content">
-        <button class="panel-back-btn" onclick="closeRoutine()" aria-label="Back" data-ps="→ بیرته">← Back</button>
+        <button class="panel-back-btn" onclick="closeRoutine()" data-ps="→ بیرته">← Back</button>
     </div>
 </div>
 
@@ -3161,7 +3161,7 @@
 <div class="prayer-panel panel" onclick="if(event.target === this) closePrayer()">
     <div class="prayer-panel-content" id="prayerPanelContent">
         <div class="panel-loading-overlay" id="prayerPanelLoading" aria-hidden="true">Loading…</div>
-        <button class="panel-back-btn" onclick="closePrayer()" aria-label="Back" data-ps="→ بیرته" style="align-self:flex-start;flex-shrink:0;">← Back</button>
+        <button class="panel-back-btn" onclick="closePrayer()" data-ps="→ بیرته" style="align-self:flex-start;flex-shrink:0;">← Back</button>
         <div class="prayer-subtabs" id="prayerSubtabs" role="tablist" aria-label="Prayer sections">
             <button type="button" class="prayer-subtab active" id="prayerSubtabTimes" data-prayer-tab="times" role="tab" aria-selected="true"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><span class="prayer-subtab-label">Times</span></button>
             <button type="button" class="prayer-subtab" id="prayerSubtabQibla" data-prayer-tab="qibla" role="tab" aria-selected="false"><span class="prayer-subtab-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M14.8 9.2l-4.6 1.8 1.8 4.6 2.8-6.4z"/></svg></span><span class="prayer-subtab-label">Qibla</span></button>
@@ -3334,7 +3334,7 @@
 
 <div class="about-panel panel" onclick="if(event.target===this) closeAboutPanel()">
     <div class="about-panel-content" id="aboutPanelContent">
-        <button class="panel-back-btn" onclick="closeAboutPanel()" aria-label="Back" data-ps="→ بیرته">← Back</button>
+        <button class="panel-back-btn" onclick="closeAboutPanel()" data-ps="→ بیرته">← Back</button>
         <div class="about-logo-mark">
             <div class="fallah-mark">
                 <div class="fallah-crescent"></div>
@@ -3368,7 +3368,7 @@
 <!-- ===== QURAN PANEL ===== -->
 <div class="quran-panel panel" onclick="if(event.target === this) closeQuran()">
     <div class="quran-panel-content" id="quranPanelContent">
-        <button class="panel-back-btn" onclick="closeQuran()" aria-label="Back" data-ps="→ بیرته">← Back</button>
+        <button class="panel-back-btn" onclick="closeQuran()" data-ps="→ بیرته">← Back</button>
         <div class="panel-loading-overlay" id="quranPanelLoading" aria-hidden="true">Loading…</div>
         <div class="quran-shell">
             <div class="quran-top-progress" id="quranTopProgress">
@@ -3480,8 +3480,8 @@
             <div class="more-row settings-row">
                 <span class="more-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19L9 5h2l5 14"/><path d="M6 14h8"/></svg></span><span class="more-label" id="moreFontLabel">Font Size</span>
                 <div class="more-inline-font">
-                    <button class="more-inline-btn font-decrease" aria-label="Decrease font size" title="Decrease font size">A-</button>
-                    <button class="more-inline-btn font-increase" aria-label="Increase font size" title="Increase font size">A+</button>
+                    <button class="more-inline-btn font-decrease" aria-label="A- Decrease font size" title="Decrease font size">A-</button>
+                    <button class="more-inline-btn font-increase" aria-label="A+ Increase font size" title="Increase font size">A+</button>
                 </div>
             </div>
         </div>
@@ -3597,7 +3597,8 @@
 </div>
 
 <!-- ===== PASHTO LANGUAGE SUPPORT ===== -->
-<script src="pashto.js?v=20261202b"></script>
+<script src="storage-schema.js?v=20261222a"></script>
+<script src="pashto.js?v=20261222a"></script>
 <script src="pashto-translation-player.js?v=20260309c"></script>
 <script src="vendor/adhan.umd.min.js" integrity="sha384-GeFOMqrI151l2Qij2/14tUSIz2JXO7LEU+351FVjxD15CgX/7mp9w84GxJY0F1Gc"></script>
 <script src="vendor/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" defer></script>
@@ -3606,7 +3607,7 @@
 <!-- ===== JAVASCRIPT ENGINE ===== -->
 <!-- ══════════════════════════════════════════ -->
 <!-- Production assets (active) -->
-    <script src="app.js?v=20261202b"></script>
+    <script src="app.js?v=20261222a"></script>
 <!-- Source assets (fallback for local debugging) -->
 <!-- <script src="app.js?v=20260306k"></script> -->
 

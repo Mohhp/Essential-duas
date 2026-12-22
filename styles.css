@@ -3342,6 +3342,8 @@
             border: none;
             background: transparent;
             padding: 0;
+            min-width: 24px;
+            min-height: 24px;
             cursor: pointer;
             transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
         }
@@ -10579,4 +10581,23 @@
 
         .dashboard-progress-summary::after {
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+        }
+
+        /* WCAG 2.2 AA contrast in the light theme: gold and grey text on white
+           measured 2.0-2.7:1; these values are above 4.5:1. */
+        [data-theme="light"] .dashboard-prayer-strip-head,
+        [data-theme="light"] .more-section-title {
+            color: #7a5c12 !important;
+        }
+        [data-theme="light"] .dashboard-prayer-strip-time {
+            color: #55555f !important;
+            opacity: 1 !important;
+        }
+
+        /* WCAG 2.2 target size (24 by 24 px) for the links on the About screen. */
+        #aboutPrivacyLink,
+        #aboutOsm a {
+            display: inline-block;
+            min-height: 24px;
+            line-height: 24px;
         }

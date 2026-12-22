@@ -47,8 +47,8 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit / static (36 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy) |
-| End-to-end (15 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline |
+| Unit / static (52 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
+| End-to-end (32 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
 
 Both suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
 Locally, `CHROME_PATH=/path/to/chrome npm run test:e2e` uses an installed Chrome instead of downloading one.
@@ -130,9 +130,9 @@ The SoundCloud set can occasionally stall on a single HLS fragment. Per-track mo
 Essential-duas/
 ├── index.html          # Main app (HTML + CSS + JS, self-contained)
 ├── app.js              # Unminified JS engine
-├── app.min.js          # Production JS bundle
+├── app.min.js          # Old minified copy (not loaded or cached; app.js is served)
 ├── styles.css          # Unminified styles
-├── styles.min.css      # Production styles bundle
+├── styles.min.css      # Old minified copy (not loaded or cached)
 ├── pashto.js           # Pashto translation data and language-toggle logic
 ├── pashto-translation-player.js # Quran panel translation/audio bridge
 ├── sw.js               # Service worker (offline caching)
