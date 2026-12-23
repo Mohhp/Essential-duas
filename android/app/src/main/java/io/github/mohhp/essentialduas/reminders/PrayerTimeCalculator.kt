@@ -10,6 +10,7 @@ import com.batoulapps.adhan.data.DateComponents
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 /**
  * Calculates the times for the native alarms. They must match the times that
@@ -81,7 +82,7 @@ object PrayerTimeCalculator {
             }
             "isha" -> prayerTimes.isha
             else -> null
-        }?.toInstant()
+        }?.toInstant()?.truncatedTo(ChronoUnit.SECONDS) // the library leaves in milliseconds from the clock
     }
 
     private fun parametersFor(calcMethod: String): CalculationParameters = when (calcMethod) {
