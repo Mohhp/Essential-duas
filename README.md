@@ -47,10 +47,11 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit / static (53 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
-| End-to-end (32 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
+| Unit / static (55 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
+| End-to-end (33 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
+| Android reminders (3 tests) | `cd android && ./gradlew :app:testDebugUnitTest` | Alarm times match the web app for all 12 methods and both Asr rules, the next alarm follows the user's choice, older saved settings still work |
 
-Both suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
+All suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
 Locally, `CHROME_PATH=/path/to/chrome npm run test:e2e` uses an installed Chrome instead of downloading one.
 
 ---

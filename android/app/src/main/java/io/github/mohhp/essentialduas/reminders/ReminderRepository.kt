@@ -25,7 +25,7 @@ class ReminderRepository(context: Context) {
         val raw = prefs.getString(KEY_SETTINGS_JSON, null) ?: return ReminderSettings()
         return try {
             val parsed = gson.fromJson(raw, ReminderSettings::class.java) ?: ReminderSettings()
-            normalizeSettings(parsed)
+            normalizeReminderSettings(parsed)
         } catch (_: Exception) {
             ReminderSettings()
         }
@@ -105,7 +105,7 @@ class ReminderRepository(context: Context) {
     private fun parseSettings(raw: String?): ReminderSettings {
         if (raw.isNullOrBlank()) return getSettings()
         return try {
-            normalizeSettings(gson.fromJson(raw, ReminderSettings::class.java) ?: ReminderSettings())
+            normalizeReminderSettings(gson.fromJson(raw, ReminderSettings::class.java) ?: ReminderSettings())
         } catch (_: Exception) {
             getSettings()
         }
@@ -118,26 +118,6 @@ class ReminderRepository(context: Context) {
         } catch (_: Exception) {
             getLocation()
         }
-    }
-
-    private fun normalizeSettings(settings: ReminderSettings): ReminderSettings {
-        val clampedOffset = settings.offsetMinutes.coerceIn(0, 15).let {
-            when (it) {
-                0, 5, 10, 15 -> it
-                in 1..4 -> 0
-                in 6..9 -> 5
-                in 11..14 -> 10
-                else -> 15
-            }
-        }
-        return settings.copy(
-            mode = settings.mode.takeIf { it in setOf("adhan", "tone", "silent") } ?: "tone",
-            soundId = settings.soundId.ifBlank { "ding" },
-            playAdhanSound = settings.playAdhanSound,
-            offsetMinutes = clampedOffset,
-            prayerSounds = DEFAULT_PRAYER_SOUNDS + settings.prayerSounds.filterKeys { it in REMINDER_PRAYER_ORDER },
-            prayers = DEFAULT_ENABLED_PRAYERS + settings.prayers.filterKeys { it in REMINDER_PRAYER_ORDER }
-        )
     }
 
     fun getNextReminder(): ScheduledReminder? {

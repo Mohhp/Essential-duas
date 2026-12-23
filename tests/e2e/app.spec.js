@@ -154,3 +154,39 @@ test('TC-E12 Pashto category cards show their dua counts', async ({ page }) => {
   await expect(page.locator('.cat-card[data-cat="all"] .cat-card-count')).toHaveText('۶۳ دعاګانې');
   await expect(page.locator('#favoritesTileCount')).toHaveText('د ♡ کولو سره دعا خوندي کړئ');
 });
+
+test('TC-E13 changing the calculation method updates the Android reminders at once', async ({ page }) => {
+  // Stands in for the bridge that the Android app adds to the page.
+  await page.addInitScript(() => {
+    window.__syncs = [];
+    const state = { nativeReminderSupported: true, settings: null, location: null };
+    const read = () => JSON.stringify(state);
+    window.AndroidPrayerBridge = {
+      isSupported: () => true, getStateJson: read, getStatusJson: read, requestPermissions: read,
+      reportScrollTop: () => {}, openStoreUpdate: () => false,
+      syncReminderState: (settings, location) => {
+        state.settings = JSON.parse(settings);
+        if (location) state.location = JSON.parse(location);
+        window.__syncs.push(state.settings);
+        return read();
+      },
+    };
+  });
+  const errors = await open(page, 'en', {
+    crown_notifications: 'true',
+    crown_prayer_reminders: JSON.stringify({ enabled: true, mode: 'tone', offsetMinutes: 10 }),
+  });
+  await page.evaluate(() => { initPrayerCalcSettings(); window.__syncs.length = 0; });
+  const choose = (id, value) => page.evaluate(([i, v]) => {
+    const el = document.getElementById(i);
+    el.value = v;
+    el.dispatchEvent(new Event('change'));
+  }, [id, value]);
+  const last = () => page.evaluate(() => window.__syncs[window.__syncs.length - 1]);
+
+  await choose('prayerCalcMethod', 'Karachi');
+  expect(await last()).toMatchObject({ enabled: true, offsetMinutes: 10, calcMethod: 'Karachi', madhab: 'Hanafi' });
+  await choose('prayerCalcMadhab', 'Shafi');
+  expect(await last()).toMatchObject({ enabled: true, offsetMinutes: 10, calcMethod: 'Karachi', madhab: 'Shafi' });
+  expect(errors).toEqual([]);
+});
