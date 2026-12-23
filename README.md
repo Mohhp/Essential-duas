@@ -1,8 +1,10 @@
-# Falah — فلاح
+# Al-Falah — فلاح
 
 > 63 essential Islamic duas from the Quran and Sunnah, with tasbeeh counter, prayer times, Qibla compass, bookmarks, daily routines, memorization tools, audio recitation, and full scholarly authentication.
 
 **Live app:** [mohhp.github.io/Essential-duas](https://mohhp.github.io/Essential-duas/)
+
+**Changing or releasing the app:** see the [maintenance guide](docs/MAINTENANCE.md).
 
 ---
 
@@ -17,29 +19,20 @@
 | **Search** | Real-time search across duas from the Duas tab |
 | **Bookmarks** | Favourite duas saved to localStorage; accessible from the Bookmarks panel |
 | **Tasbeeh Counter** | Digital counter with preset dhikr phrases (SubhanAllah, Alhamdulillah, Allahu Akbar, etc.), haptic feedback, and configurable targets |
-| **Prayer Times** | GPS-based times using the [Adhan](https://github.com/batoulapps/adhan-js) library; countdown to next prayer; prayer notification toggle |
+| **Prayer Times** | GPS-based times using the [Adhan](https://github.com/batoulapps/adhan-js) library; 12 calculation methods and both Asr rules; countdown to next prayer; exact reminders in the Android app |
 | **Qibla Compass** | Device-orientation compass showing Kaaba direction |
 | **Daily Routine** | Morning (Sabah) and Evening (Masa) adhkar panels with progress tracking |
 | **Dua of the Day** | Deterministic daily dua shown in the Routine panel |
 | **Streak Tracker** | Consecutive-day streak for daily routine completion |
 | **Spaced Repetition (SR)** | SM-2-style memorization system; "due" count badge on the Memorize button; review badges on cards |
-| **Audio Recitation** | Web Speech API (SpeechSynthesis) for Arabic pronunciation; Arabic voice auto-selected |
+| **Audio Recitation** | Recorded recitation for selected duas (`audio/duas/`) |
 | **Multi-language** | English ↔ Pashto toggle; Arabic text always displayed |
 | **Dark / Light Theme** | Full CSS variable theming; persisted to localStorage |
 | **Adjustable Arabic Font Size** | Font-scale control in toolbar |
 | **Share as Image** | html2canvas (bundled locally, SRI-pinned) card-to-PNG sharing via Web Share API |
-| **Offline PWA** | Service worker (cache-first, v113) + Web App Manifest; installable on Android/iOS/desktop |
+| **Offline PWA** | Service worker + Web App Manifest; installable on Android/iOS/desktop |
 | **Privacy First** | No account, no ads, no tracking; all data stored locally |
 | **Google Play Store listing** | `STORE_LISTING.md` ready; screenshots captured |
-
----
-
-### 🛠️ Known Issues / Recent Fixes
-
-- **PWA manifest paths** — Fixed start_url / scope to relative `./` for GitHub Pages deployment (v22 cache bump).
-- **Pashto parser bug** — Stray multiline string fragment in `pashto.js` caused a JS parse error; corrected.
-- **Pashto translations** — Comprehensive review pass: corrected spelling (بی→بې, چی→چې), honorifics (ﷺ, رضي الله عنه), and natural grammar across all 63 duas.
-- **Search empty-section hiding** — `filterDuas()` now hides section headers when no matching cards exist.
 
 ---
 
@@ -47,8 +40,8 @@
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Unit / static (55 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables, spaced-repetition rules, saved-data validation, Android package contents |
-| End-to-end (33 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
+| Unit / static (56 tests) | `npm test` | Content integrity (63 duas, ids, grades), Pashto completeness and orthography, security (CSP, SRI, escaping, precache, location privacy), prayer-time accuracy against published timetables and a second library, spaced-repetition rules, saved-data validation, Android package contents |
+| End-to-end (39 tests) | `npm run test:e2e` | Real app in a mobile Chromium: English and Pashto screens, RTL swipe, language round-trip, prayer times, Qibla, daily hadith, streak, text size, tasbeeh, bookmarks, share image, XSS, offline, fault injection (damaged data, full storage, failed services, lost cache, updates), WCAG 2.2 A/AA checks |
 | Android reminders (3 tests) | `cd android && ./gradlew :app:testDebugUnitTest` | Alarm times match the web app for all 12 methods and both Asr rules, the next alarm follows the user's choice, older saved settings still work |
 
 All suites run on every push via GitHub Actions (`.github/workflows/tests.yml`).
@@ -99,14 +92,12 @@ The SoundCloud set can occasionally stall on a single HLS fragment. Per-track mo
 
 ---
 
-### 🔮 Potential Next Steps
+### Possible next steps
 
-- [ ] Push to Google Play Store (TWA / Bubblewrap packaging)
-- [ ] Push to Apple App Store (WKWebView wrapper)
-- [ ] Prayer notification implementation (Web Push / local notifications)
-- [ ] Additional language translations (Urdu, Arabic UI, etc.)
-- [ ] Offline audio files for recitation (replace SpeechSynthesis with pre-recorded audio)
-- [ ] Wider screenshot for Play Store wide form-factor
+- [ ] Review of the Pashto text by a second fluent reader and of the religious content by a scholar
+- [ ] Google Play release
+- [ ] iOS app with native reminders
+- [ ] More languages (Dari, Urdu)
 
 ---
 
@@ -114,14 +105,14 @@ The SoundCloud set can occasionally stall on a single HLS fragment. Per-track mo
 
 | Layer | Technology |
 |---|---|
-| App shell | Vanilla HTML / CSS / JS (single-file `index.html`) |
-| Arabic fonts | Noto Naskh Arabic, Amiri (Google Fonts) |
-| UI fonts | Cinzel, Playfair Display (Google Fonts) |
-| Prayer times | [Adhan 4.4.3](https://github.com/batoulapps/adhan-js) (CDN) |
-| Image export | [html2canvas 1.4.1](https://html2canvas.hertzen.com/) (CDN) |
+| App shell | HTML, CSS and JavaScript with no framework or build step |
+| Fonts | System fonts; none are downloaded |
+| Prayer times | [Adhan 4.4.3](https://github.com/batoulapps/adhan-js) (bundled in `vendor/`) |
+| Image export | [html2canvas 1.4.1](https://html2canvas.hertzen.com/) (bundled in `vendor/`) |
 | Pashto translations | `pashto.js` (companion script) |
-| Service worker | `sw.js` (cache-first, versioned) |
+| Service worker | `sw.js` (versioned cache; saved copy used when offline) |
 | Manifest | `manifest.json` (PWA) |
+| Android app | Kotlin shell in `android/` with exact alarms ([details](ANDROID_NATIVE_REMINDERS.md)) |
 
 ---
 
@@ -129,10 +120,11 @@ The SoundCloud set can occasionally stall on a single HLS fragment. Per-track mo
 
 ```
 Essential-duas/
-├── index.html          # Main app (HTML + CSS + JS, self-contained)
-├── app.js              # Unminified JS engine
+├── index.html          # Page structure and the 63 duas
+├── app.js              # Application code
+├── storage-schema.js   # Checks and upgrades saved data
 ├── app.min.js          # Old minified copy (not loaded or cached; app.js is served)
-├── styles.css          # Unminified styles
+├── styles.css          # Styles
 ├── styles.min.css      # Old minified copy (not loaded or cached)
 ├── pashto.js           # Pashto translation data and language-toggle logic
 ├── pashto-translation-player.js # Quran panel translation/audio bridge
@@ -141,6 +133,10 @@ Essential-duas/
 ├── offline.html        # Offline fallback page
 ├── privacy.html        # Privacy policy page
 ├── AUDIO_COVERAGE.md   # Dua + Pashto Quran audio coverage report
+├── android/            # Native Android app
+├── docs/               # Maintenance guide
+├── tests/              # Unit, browser and prayer-time tests
+├── vendor/             # Bundled libraries
 ├── audio/
 │   ├── duas/           # Dua audio assets
 │   ├── quran-pashto-soundcloud-raw/        # Generated raw SoundCloud tracks (gitignored)
@@ -150,7 +146,6 @@ Essential-duas/
 ├── favicon.svg         # SVG favicon
 ├── icon-*.png          # PWA icons (48 -> 512 px)
 ├── *.png               # Store screenshots
-├── feature-graphic.html # Play Store feature graphic source
 ├── STORE_LISTING.md    # Google Play Store copy
 └── .well-known/        # assetlinks.json for TWA verification
 ```
