@@ -45,7 +45,7 @@ Data is kept in `localStorage` on the user's phone, so a mistake cannot be corre
 
 ## 5. Tests
 
-`npm test` runs the unit and static tests, `npm run test:e2e` runs the browser tests, and `./gradlew :app:testDebugUnitTest` in `android/` runs the Android tests. All three run on every push.
+`npm test` runs the unit and static tests, `npm run test:e2e` runs the browser tests, and `./gradlew :app:testDebugUnitTest` in `android/` runs the Android tests. All three run on every push, together with `npm audit`, which fails if a package has a known high-severity vulnerability.
 
 If adhan-js is upgraded, run `node scripts/native-parity-fixture.js` to rebuild the times used by TC-N01, and review the difference before committing it.
 

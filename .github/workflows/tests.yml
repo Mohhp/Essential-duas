@@ -17,6 +17,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Known vulnerabilities in packages
+        run: npm audit --audit-level=high
       - name: Unit and static tests
         run: npm test
       - name: Install Chromium for end-to-end tests
