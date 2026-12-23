@@ -27,8 +27,8 @@ android {
         applicationId = "io.github.mohhp.essentialduas"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "2.1.3"
+        versionCode = 14
+        versionName = "2.1.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -122,4 +122,5 @@ dependencies {
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("com.batoulapps.adhan:adhan:1.2.1")
+    testImplementation("junit:junit:4.13.2")
 }

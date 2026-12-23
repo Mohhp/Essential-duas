@@ -69,3 +69,23 @@ test('TC-T04 every calculation method the app offers exists in the library', () 
   assert.equal(methods.length, 12);
   for (const m of methods) assert.equal(typeof adhan.CalculationMethod[m], 'function', m);
 });
+
+test('TC-T05 the times used to test the Android reminders come from the shipped library', () => {
+  const { build, FILE } = require('../../scripts/native-parity-fixture.js');
+  assert.equal(fs.readFileSync(FILE, 'utf8'), build(), 'run: node scripts/native-parity-fixture.js');
+});
+
+test('TC-T06 the page, the web code and the Android code offer the same methods and Asr rules', () => {
+  const options = (id) => {
+    const html = read('index.html');
+    const select = html.slice(html.indexOf(`id="${id}"`)).split('</select>')[0];
+    return [...select.matchAll(/value="(\w+)"/g)].map((m) => m[1]).sort();
+  };
+  const list = (source, start) => [...source.slice(source.indexOf(start)).split(')')[0].matchAll(/["'](\w+)["']/g)].map((m) => m[1]).sort();
+  const kotlin = read('android/app/src/main/java/io/github/mohhp/essentialduas/reminders/ReminderModels.kt');
+  const methods = options('prayerCalcMethod');
+  assert.equal(methods.length, 12);
+  assert.deepEqual(list(read('app.js'), 'const VALID_METHODS'), methods);
+  assert.deepEqual(list(kotlin, 'val CALC_METHODS'), methods);
+  assert.deepEqual(list(kotlin, 'val MADHABS'), options('prayerCalcMadhab'));
+});

@@ -3695,7 +3695,7 @@ window.filterCategory = function(cat, btn) {
         };
     }
 
-    function getPrayerCalcParams() {
+    function getPrayerCalcChoice() {
         const VALID_METHODS = new Set([
             'MuslimWorldLeague', 'Egyptian', 'Karachi', 'UmmAlQura', 'Dubai',
             'Kuwait', 'Qatar', 'Singapore', 'Turkey', 'Tehran',
@@ -3703,9 +3703,16 @@ window.filterCategory = function(cat, btn) {
         ]);
         const methodKey = localStorage.getItem('prayer_calc_method') || 'MuslimWorldLeague';
         const madhabKey = localStorage.getItem('prayer_calc_madhab') || 'Hanafi';
-        const safeMethod = VALID_METHODS.has(methodKey) ? methodKey : 'MuslimWorldLeague';
-        const params = adhan.CalculationMethod[safeMethod]();
-        params.madhab = madhabKey === 'Shafi' ? adhan.Madhab.Shafi : adhan.Madhab.Hanafi;
+        return {
+            calcMethod: VALID_METHODS.has(methodKey) ? methodKey : 'MuslimWorldLeague',
+            madhab: madhabKey === 'Shafi' ? 'Shafi' : 'Hanafi'
+        };
+    }
+
+    function getPrayerCalcParams() {
+        const { calcMethod, madhab } = getPrayerCalcChoice();
+        const params = adhan.CalculationMethod[calcMethod]();
+        params.madhab = adhan.Madhab[madhab];
         return params;
     }
 
@@ -7576,7 +7583,8 @@ window.filterCategory = function(cat, btn) {
         const location = locationOverride === undefined ? getStoredPrayerLocation() : locationOverride;
         const response = parseJsonSafely(
             bridge.syncReminderState(
-                JSON.stringify(settings),
+                // The alarms are calculated natively, so they need the method shown on screen.
+                JSON.stringify({ ...settings, ...getPrayerCalcChoice() }),
                 location ? JSON.stringify(location) : '',
                 reason
             ),
@@ -8196,6 +8204,9 @@ window.filterCategory = function(cat, btn) {
             if (cached && typeof cached.lat === 'number' && typeof cached.lng === 'number') {
                 calculateAndRenderPrayers(cached.lat, cached.lng);
             }
+            // Reminders already set were calculated with the old choice.
+            if (loadReminderSettings().enabled) schedulePrayerNotifications();
+            else if (isNativeAndroidReminderMode()) syncNativeAndroidReminderState('calc-method');
         }
 
         methodEl.addEventListener('change', onCalcChange);

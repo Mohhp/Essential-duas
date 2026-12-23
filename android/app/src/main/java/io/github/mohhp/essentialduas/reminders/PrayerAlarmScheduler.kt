@@ -58,7 +58,9 @@ class PrayerAlarmScheduler(
                 offsetMinutes = settings.offsetMinutes,
                 location = location,
                 now = Instant.now(),
-                zoneId = ZoneId.systemDefault()
+                zoneId = ZoneId.systemDefault(),
+                calcMethod = settings.calcMethod,
+                madhab = settings.madhab
             ) ?: return@mapNotNull null
             val reminder = ScheduledReminder(
                 prayerName = prayerName,
