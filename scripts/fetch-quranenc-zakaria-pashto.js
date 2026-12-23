@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// If QuranEnc has published a newer version, update the version number shown
+// in index.html (aboutQuranEnc) and privacy.html after running this script.
 const fs = require('fs');
 const path = require('path');
 

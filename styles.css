@@ -10596,7 +10596,8 @@
 
         /* WCAG 2.2 target size (24 by 24 px) for the links on the About screen. */
         #aboutPrivacyLink,
-        #aboutOsm a {
+        #aboutOsm a,
+        #aboutQuranEnc a {
             display: inline-block;
             min-height: 24px;
             line-height: 24px;
