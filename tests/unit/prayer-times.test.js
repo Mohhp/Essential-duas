@@ -89,3 +89,32 @@ test('TC-T06 the page, the web code and the Android code offer the same methods 
   assert.deepEqual(list(kotlin, 'val CALC_METHODS'), methods);
   assert.deepEqual(list(kotlin, 'val MADHABS'), options('prayerCalcMadhab'));
 });
+
+// No published timetable is available for these four methods, so they are compared
+// with a second, separately written library (praytime, by the author of praytimes.org).
+test('TC-T07 the other four methods agree with an independent library within two minutes', () => {
+  const { PrayTime } = require('praytime');
+  const methods = { MuslimWorldLeague: 'MWL', Karachi: 'Karachi', Egyptian: 'Egypt', NorthAmerica: 'ISNA' };
+  const places = [[34.5553, 69.2075], [34.4265, 70.4515], [34.0151, 71.5249], [30.1798, 66.975],
+    [25.2048, 55.2708], [30.0444, 31.2357], [40.7128, -74.006]]; // Kabul to New York
+  let count = 0; let withinOne = 0;
+  for (const [method, other] of Object.entries(methods)) for (const place of places) for (const madhab of ['Hanafi', 'Shafi']) {
+    const reference = new PrayTime(other).location(place).timezone('UTC').format('x')
+      .adjust({ asr: madhab === 'Hanafi' ? 'Hanafi' : 'Standard', maghrib: '0 min' });
+    for (let day = 0; day < 365; day += 1) {
+      const date = new Date(2026, 0, 1 + day);
+      const params = adhan.CalculationMethod[method]();
+      params.madhab = adhan.Madhab[madhab];
+      params.methodAdjustments.dhuhr = 0; // adhan adds one minute to Dhuhr; the other library does not
+      const pt = new adhan.PrayerTimes(new adhan.Coordinates(...place), date, params);
+      const times = reference.times([2026, date.getMonth() + 1, date.getDate()]);
+      for (const name of PRAYERS) {
+        const diff = Math.abs(new Date(pt[name]).getTime() - Number(times[name])) / 60000;
+        assert.ok(diff < 2.5, `${method} ${madhab} ${place} ${date.toDateString()} ${name}: ${diff} minutes`);
+        count += 1; if (diff < 1.5) withinOne += 1;
+      }
+    }
+  }
+  assert.equal(count, 122640);
+  assert.ok(withinOne / count > 0.99, `${withinOne} of ${count} within one minute`);
+});
