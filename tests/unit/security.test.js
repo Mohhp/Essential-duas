@@ -69,3 +69,24 @@ test('TC-S11 privacy policy page is present and linked', () => {
   assert.ok(exists('privacy.html'));
   assert.match(html, /privacy\.html/);
 });
+
+test('TC-S12 only a rounded position is sent for reverse geocoding', () => {
+  const app = read('app.js');
+  const calls = app.match(/nominatim\.openstreetmap\.org\/reverse\?[^`'"]*/g) || [];
+  assert.ok(calls.length > 0, 'reverse geocoding call not found');
+  for (const url of calls) {
+    assert.doesNotMatch(url, /lat=\$\{lat\}|lon=\$\{lng\}/, 'exact coordinates sent: ' + url);
+  }
+  assert.match(app, /toFixed\(2\)/);
+});
+
+test('TC-S13 privacy policy discloses Nominatim, and the page credits OpenStreetMap and QuranEnc', () => {
+  const policy = read('privacy.html');
+  assert.match(policy, /Nominatim/);
+  assert.doesNotMatch(policy, /not sent to any server/);
+  assert.match(html, /OpenStreetMap contributors/);
+  // QuranEnc's terms ask for the publisher, the source and the version number.
+  const credit = html.match(/id="aboutQuranEnc"[^\n]*/)[0];
+  assert.match(credit, /data-ps="[^"]*QuranEnc\.com[^"]*V1\.0\.1/);
+  assert.match(credit, />[^<]*Abu Zakaria Abdussalam[\s\S]*QuranEnc\.com<\/a> \(version V1\.0\.1\)/);
+});

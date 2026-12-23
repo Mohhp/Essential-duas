@@ -2,7 +2,6 @@
   "name": "al-falah",
   "version": "2.1.0",
   "description": "Al-Falah — bilingual (English/Pashto) offline-first PWA of authenticated duas, Quran, prayer times and Qibla.",
-  "dependencies": {},
   "scripts": {
     "test": "node --test tests/unit/*.test.js",
     "test:e2e": "playwright test",
@@ -26,7 +25,8 @@
   "homepage": "https://github.com/Mohhp/Essential-duas#readme",
   "private": true,
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.14.1"
   },
   "engines": {
     "node": ">=18"

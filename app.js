@@ -645,11 +645,7 @@
         document.querySelectorAll('.cat-card').forEach(card => {
             if (!card.hasAttribute('role')) card.setAttribute('role', 'button');
             if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
-            if (!card.hasAttribute('aria-label')) {
-                const name = card.querySelector('.cat-card-name')?.textContent?.trim() || 'Category';
-                const count = card.querySelector('.cat-card-count')?.textContent?.trim() || '';
-                card.setAttribute('aria-label', count ? `Open category: ${name}, ${count}` : `Open category: ${name}`);
-            }
+            // No aria-label: the visible name and count are read out in the current language.
             if (!card.dataset.a11yBound) {
                 card.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -677,10 +673,6 @@
         document.querySelectorAll('.fallah-logo').forEach(el => {
             if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
             if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
-            if (!el.hasAttribute('aria-label')) {
-                const label = 'Go to Home';
-                el.setAttribute('aria-label', label);
-            }
             if (!el.dataset.a11yBound) {
                 el.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -8984,9 +8976,13 @@ window.filterCategory = function(cat, btn) {
                 const lng = pos.coords.longitude;
                 let city = '';
                 let geodata = null;
-                // Reverse geocode for city name
+                // Reverse geocode for city name. Only a rounded position (2 decimal
+                // places, roughly 1 km) is sent, which is enough to name the town;
+                // prayer times are still calculated from the exact position on the device.
                 try {
-                    const resp = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&zoom=10`, {}, 10000);
+                    const approxLat = lat.toFixed(2);
+                    const approxLng = lng.toFixed(2);
+                    const resp = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?lat=${approxLat}&lon=${approxLng}&format=json&zoom=10`, {}, 10000);
                     if (!resp.ok) throw new Error('Reverse geocoding failed');
                     geodata = await resp.json();
                     city = geodata.address?.city || geodata.address?.town || geodata.address?.village || geodata.address?.state || '';
@@ -10811,11 +10807,16 @@ window.filterCategory = function(cat, btn) {
     }
 
     function saveCachedSurahData(surahNumber, data) {
-        localStorage.setItem(getSurahCacheKey(surahNumber), JSON.stringify({
-            savedAt: Date.now(),
-            data
-        }));
-        markSurahOffline(surahNumber);
+        try {
+            localStorage.setItem(getSurahCacheKey(surahNumber), JSON.stringify({
+                savedAt: Date.now(),
+                data
+            }));
+            markSurahOffline(surahNumber);
+        } catch (_) {
+            // Storage full: the surah is still shown, it is just not kept for offline use.
+            showToast(isPashtoMode() ? 'د ذخیرې ځای ډک دی؛ دا سورت آفلاین نه شو خوندي' : 'Storage is full, so this surah was not saved for offline use');
+        }
     }
 
     function isCachedSurahBundleUsable(cachedEntry, { requirePashto = false } = {}) {
@@ -10858,7 +10859,7 @@ window.filterCategory = function(cat, btn) {
         if (json?.code !== 200 || !json?.data?.surahs?.references) throw new Error('Failed to load Quran metadata');
         quranState.meta = json.data;
         buildSurahStartOffsets();
-        localStorage.setItem(QURAN_META_KEY, JSON.stringify(quranState.meta));
+        try { localStorage.setItem(QURAN_META_KEY, JSON.stringify(quranState.meta)); } catch (_) { /* storage full: metadata stays in memory */ }
         return quranState.meta;
     }
 

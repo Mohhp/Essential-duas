@@ -64,3 +64,12 @@ test('TC-C09 every section header has a Pashto title and subtitle', () => {
 test('TC-C10 no known spelling regressions in commentary', () => {
   for (const typo of ['Zakarriya', 'tawakul ', 'samiūud']) assert.ok(!html.includes(typo), typo);
 });
+
+test('TC-C11 the number on every category tile equals the duas in that category', () => {
+  const lists = [...html.matchAll(/class="dua-card[^>]*data-categories="([^"]*)"/g)].map((m) => m[1].split(',').map((c) => c.trim()));
+  assert.equal(lists.length, 63);
+  const tiles = [...html.matchAll(/<div class="cat-card[^>]*data-cat="([^"]+)"[\s\S]*?class="cat-card-count"[^>]*>(\d+) Dua/g)]
+    .filter((m) => !['all', 'favorites'].includes(m[1]));
+  assert.ok(tiles.length >= 14);
+  for (const [, cat, shown] of tiles) assert.equal(Number(shown), lists.filter((l) => l.includes(cat)).length, cat);
+});
